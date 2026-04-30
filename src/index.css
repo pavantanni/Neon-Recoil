@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-neon-cyan: #00f3ff;
+  --color-neon-pink: #ff00ff;
+  --color-bg-dark: #050507;
+  --color-glass: rgba(15, 15, 25, 0.8);
+  
+  --font-display: "Orbitron", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-dark text-white font-mono antialiased overflow-hidden;
+    background-image: 
+      radial-gradient(circle at 50% -20%, rgba(0, 243, 255, 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(255, 0, 255, 0.05) 0%, transparent 40%);
+  }
+}
+
+@layer components {
+  .neon-border {
+    @apply border border-neon-cyan/30 shadow-[0_0_15px_rgba(0,243,255,0.1)];
+  }
+
+  .neon-text-cyan {
+    @apply text-neon-cyan shadow-none;
+    text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+  }
+
+  .neon-text-pink {
+    @apply text-neon-pink shadow-none;
+    text-shadow: 0 0 8px rgba(255, 0, 255, 0.6);
+  }
+
+  .glass {
+    @apply bg-glass backdrop-blur-xl border border-white/5;
+  }
+
+  .active-track {
+    background: linear-gradient(90deg, rgba(0, 243, 255, 0.1) 0%, transparent 100%);
+    border-left: 2px solid theme('colors.neon-cyan');
+  }
+
+  .scanline {
+    @apply fixed inset-0 pointer-events-none z-50;
+    background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.1) 50%
+    );
+    background-size: 100% 4px;
+    opacity: 0.1;
+  }
+}
+
